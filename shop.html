@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5ecdb">
+  <meta name="referrer" content="no-referrer">
+  <title>@@BRAND@@ — @@PRODUCT@@</title>
+  <meta name="description" content="Découvrez le @@PRODUCT@@ de @@BRAND@@. Choisissez votre coloris et votre taille, puis commandez sur WhatsApp. Livraison à domicile ou au bureau.">
+  <link rel="icon" href="assets/icon.svg">
+  <link rel="preload" as="image" href="assets/@@PHOTO@@" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/landscape.svg">
+  <link rel="stylesheet" href="shop.css">
+  <script type="application/json" id="catalog">@@CONFIG@@</script>
+  <script src="order.js" defer></script>
+  <script src="shop.js" defer></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="crown" viewBox="0 0 40 32">
+    <path fill="currentColor" stroke="none" d="M1 6l11 8L20 1l8 13 11-8-5 19H6ZM7 28h26v3H7Z"/>
+  </symbol>
+  <symbol id="bag" viewBox="0 0 24 24"><path d="M4.5 7.5h15l1.2 12.3a1.8 1.8 0 0 1-1.8 1.7H5.1a1.8 1.8 0 0 1-1.8-1.7Z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></symbol>
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="4.2" ry="9.6"/><path d="M2.5 12h19"/></symbol>
+  <symbol id="chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></symbol>
+  <symbol id="home" viewBox="0 0 24 24"><path d="M3.5 10 12 3l8.5 7v10.5h-6V14h-5v6.5h-6Z"/></symbol>
+  <symbol id="office" viewBox="0 0 24 24"><path d="M4 10v11h16V10M2 10l2.5-7h15l2.5 7a3 3 0 0 1-5 1 3.5 3.5 0 0 1-5 0 3.5 3.5 0 0 1-5 0 3 3 0 0 1-5-1ZM9 21v-6h6v6"/></symbol>
+  <symbol id="wa" viewBox="0 0 24 24"><path d="M3.8 17A10 10 0 1 1 7 20.6L2 22Z"/><path stroke="none" fill="currentColor" d="M9.6 6.8c-.2-.5-.5-.6-.9-.6H8c-.6 0-1.9 1.3-1.9 3s1.4 3.5 1.6 3.7c.2.3 2.6 4.1 6.4 5 1.9.5 3.6-.3 4-1.6.2-.5.2-1.1.1-1.3s-2.6-1.5-2.9-1.5c-.3-.1-.5-.1-.7.2l-1 1.2c-.2.3-.5.2-.8.1a9.4 9.4 0 0 1-4-3.6c-.2-.4 0-.5.2-.7.5-.5 1.1-1.2 1-1.6Z"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z"/></symbol>
+  <symbol id="list" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
+</svg>
+<main>
+<section class="scene" id="top" style="--ink:@@INK@@" aria-label="@@BRAND@@">
+  <div class="scenery" aria-hidden="true"></div>
+  <header class="bar">
+    <div class="identity">
+      <button class="iconBtn mobile" id="openMenu" aria-label="Menu"><svg class="icon"><use href="#menu"/></svg></button>
+      <a href="#top" class="logo" dir="ltr"><svg aria-hidden="true"><use href="#crown"/></svg>@@BRAND@@</a>
+    </div>
+    <nav class="desktop">
+      <a href="#collection" data-t="collection">Collection</a>
+      <button data-info="guide" data-t="guide">Guide des tailles</button>
+      <button data-info="shipping" data-t="shipping">Livraison</button>
+    </nav>
+    <div class="tools">
+      <div class="language">
+        <button id="lang" aria-controls="languages" aria-expanded="false" aria-label="Langue / اللغة">
+          <svg class="icon" aria-hidden="true"><use href="#globe"/></svg><span>FR</span><svg class="icon down"><use href="#chev"/></svg>
+        </button>
+        <div id="languages" hidden>
+          <button lang="fr" data-lang="fr">Français</button>
+          <button lang="ar" data-lang="ar">العربية</button>
+        </div>
+      </div>
+      <button id="openBag" aria-controls="drawer">
+        <svg class="icon" aria-hidden="true"><use href="#bag"/></svg><span data-t="bag">Panier</span><span id="count">0</span>
+      </button>
+    </div>
+  </header>
+  <h1 class="title"><span class="sr">@@BRAND@@</span>
+    <svg viewBox="0 0 970 240" preserveAspectRatio="none" aria-hidden="true" fill="currentColor" fill-rule="evenodd">
+      <path d="M0 3H100Q169 3 169 69V94Q169 158 100 158H66V237H0ZM66 53V109H87Q104 109 104 91V71Q104 53 87 53Z"/>
+      <path d="M181 3H284Q351 3 351 66V80Q351 120 319 132Q350 139 350 179V211Q350 229 355 237H287Q283 229 283 213V174Q283 154 262 154H247V237H181ZM247 53V107H266Q285 107 285 89V71Q285 53 266 53Z"/>
+      <path d="M366 3H433V237H366Z"/>
+      <path d="M450 3H515L567 117V3H627V237H565L510 119V237H450Z"/>
+      <path d="M820 99H753V72Q753 51 731 51Q709 51 709 72V168Q709 189 731 189Q753 189 753 168V139H820V168Q820 240 731 240Q642 240 642 166V74Q642 0 731 0Q820 0 820 73Z"/>
+      <path d="M834 3H970V54H899V94H964V144H899V186H970V237H834Z"/>
+    </svg>
+  </h1>
+  <div class="placement">
+    <div class="tilt">
+      <button id="feature" aria-haspopup="dialog">
+        <img id="hoodie" class="heroImage" src="assets/@@PHOTO@@" alt="@@PRODUCT@@ — @@COLOR@@" fetchpriority="high" draggable="false">
+      </button>
+    </div>
+  </div>
+  <div class="pager" dir="ltr">
+    <button id="prev" aria-label="Coloris précédent"><svg class="icon"><use href="#chev"/></svg></button>
+    <button id="next" aria-label="Coloris suivant"><svg class="icon"><use href="#chev"/></svg></button>
+  </div>
+  <div class="purchase">
+    <div class="details" aria-live="polite" aria-atomic="true">
+      <h2 data-product>@@PRODUCT@@</h2>
+      <p><span id="activeColor">@@COLOR@@</span><span data-price dir="ltr">@@PRICE@@</span></p>
+    </div>
+    <div class="swatches" dir="ltr">@@SWATCHES@@</div>
+    <button class="pill buy" id="buy" aria-haspopup="dialog">
+      <svg class="icon" aria-hidden="true"><use href="#bag"/></svg><span data-t="buy">Commander</span>
+    </button>
+  </div>
+</section>
+
+<section id="collection">
+  <div class="collectionHead">
+    <h2 data-t="all">La collection</h2>
+    <div class="views">
+      <span id="totalColors"></span>
+      <button class="iconBtn" data-view="grid" aria-label="Grille" aria-pressed="true"><svg class="icon"><use href="#grid"/></svg></button>
+      <button class="iconBtn" data-view="list" aria-label="Liste" aria-pressed="false"><svg class="icon"><use href="#list"/></svg></button>
+    </div>
+  </div>
+  <div class="cards" id="cards">@@CARDS@@</div>
+</section>
+</main>
+<footer>
+  <a class="logo" href="#top" dir="ltr"><svg aria-hidden="true"><use href="#crown"/></svg>@@BRAND@@</a>
+  <button data-info="guide" data-t="guide">Guide des tailles</button>
+  <button data-info="shipping" data-t="shipping">Livraison</button>
+  <button id="backTop" data-t="top">Haut de page</button>
+</footer>
+<dialog id="drawer" aria-labelledby="title">
+  <div class="sheet">
+    <div class="sheetHead">
+      <h2 id="title"></h2>
+      <button class="iconBtn" id="exit" aria-label="Fermer" autofocus><svg class="icon"><use href="#close"/></svg></button>
+    </div>
+    <div class="body">
+      <div id="mobileNav" hidden>
+        <a href="#collection" data-t="collection">Collection</a>
+        <button data-info="guide" data-t="guide">Guide des tailles</button>
+        <button data-info="shipping" data-t="shipping">Livraison</button>
+      </div>
+      <div id="basket" hidden>
+        <div id="bagRows"></div>
+        <button type="button" id="continue" class="textLink" data-t="continue">Voir la collection</button>
+      </div>
+      <form id="order" novalidate>
+        <div id="single">
+          <div class="item">
+            <img id="mini" src="assets/@@PHOTO@@" width="100" height="100" alt="">
+            <div><strong data-product>@@PRODUCT@@</strong><p id="variant"></p><b data-price dir="ltr">@@PRICE@@</b></div>
+            <div class="counter" dir="ltr">
+              <button type="button" data-unit="-1"><svg class="icon"><use href="#minus"/></svg></button>
+              <span id="units">1</span>
+              <button type="button" data-unit="1"><svg class="icon"><use href="#plus"/></svg></button>
+            </div>
+          </div>
+          <fieldset id="chooseSize">
+            <legend data-t="size">Taille</legend>
+            <button type="button" class="textLink" data-info="guide" data-t="guide">Guide des tailles</button>
+            <div class="sizes" dir="ltr">@@SIZES@@</div>
+            <small class="error" id="sizeError" role="alert" hidden></small>
+          </fieldset>
+          <button class="add" type="button" id="add"><svg class="icon"><use href="#plus"/></svg><span data-t="add">Ajouter au panier</span></button>
+        </div>
+        <div class="fields">
+          <label class="wide"><span data-t="name">Nom et prénom</span><small lang="ar" dir="rtl" class="dual">الاسم واللقب</small>
+            <input id="customer" autocomplete="name" dir="auto" required minlength="2" maxlength="75"></label>
+          <label class="wide"><span data-t="phone">Téléphone</span><small lang="ar" dir="rtl" class="dual">رقم الهاتف</small>
+            <input id="phone" type="tel" autocomplete="tel" dir="ltr" required maxlength="22" placeholder="05 00 00 00 00"></label>
+          <fieldset class="wide">
+            <legend data-t="shipping">Livraison</legend>
+            <div class="modes">
+              <label><input type="radio" name="delivery" value="home" checked><span><svg class="icon"><use href="#home"/></svg><span data-t="home">À domicile</span></span></label>
+              <label><input type="radio" name="delivery" value="office"><span><svg class="icon"><use href="#office"/></svg><span data-t="office">Au bureau</span></span></label>
+            </div>
+          </fieldset>
+          <label><span data-t="province">Wilaya</span><input id="province" dir="auto" required maxlength="45" autocomplete="address-level1"></label>
+          <label><span data-t="town">Commune</span><input id="town" dir="auto" required maxlength="55" autocomplete="address-level2"></label>
+          <label class="wide"><span id="where">Adresse complète</span><small lang="ar" dir="rtl" id="whereAr" class="dual">العنوان الكامل</small>
+            <input id="address" dir="auto" required minlength="2" maxlength="135" autocomplete="street-address"></label>
+        </div>
+        <p class="error" id="formError" role="alert" hidden></p>
+        <div class="subtotal"><b data-t="subtotal">Sous-total</b><b id="sum" dir="ltr"></b></div>
+        <p class="note" data-t="fees">Frais de livraison à confirmer selon la destination.</p>
+        <button class="pill dark" type="submit" id="submit"><svg class="icon"><use href="#wa"/></svg><span></span></button>
+        <p class="notice" id="notice"></p>
+      </form>
+      <div id="summary" hidden>
+        <p class="lead" id="summaryText"></p>
+        <pre dir="auto" id="receipt"></pre>
+        <a id="whatsapp" href="#" target="_blank" rel="noopener noreferrer" class="pill dark"><svg class="icon"><use href="#wa"/></svg><span data-t="goWa">Ouvrir WhatsApp</span></a>
+        <button class="pill outline" id="copy" data-t="copy">Copier la commande</button>
+        <button class="textLink" id="edit" data-t="edit">Modifier ma commande</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+<dialog id="info" aria-labelledby="infoTitle">
+  <div class="sheetHead"><h2 id="infoTitle"></h2><button id="dismiss" class="iconBtn" aria-label="Fermer" autofocus><svg class="icon"><use href="#close"/></svg></button></div>
+  <div class="infoContent"></div>
+</dialog>
+</body>
+</html>
